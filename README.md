@@ -1,54 +1,64 @@
-# Good first issue bot
+# Good First Issue Bot 🤖
 
 [![build and test](https://github.com/agsamkin/goodfirstissue-bot/actions/workflows/build.yml/badge.svg)](https://github.com/agsamkin/goodfirstissue-bot/actions/workflows/build.yml)
 
-[//]: # ([![Maintainability]&#40;https://api.codeclimate.com/v1/badges/3f81753ef428bf5a7464/maintainability&#41;]&#40;https://codeclimate.com/github/agsamkin/goodfirstissue-bot/maintainability&#41;)
+The bot allows you to easily pick up your first good issues from popular open-source projects, and helps you make your first contributions as an open-source developer.
 
-[//]: # ([![Test Coverage]&#40;https://api.codeclimate.com/v1/badges/3f81753ef428bf5a7464/test_coverage&#41;]&#40;https://codeclimate.com/github/agsamkin/goodfirstissue-bot/test_coverage&#41;)
+---
 
-[//]: # ([@goodfirstissue_bot]&#40;https://t.me/goodfirstissue_bot&#41; is a telegram bot that can help you in your "good first issue" search on GitHub.)
+## 🚀 Features
+- Telegram bot to find good first issues on GitHub
+- Select your preferred programming language
+- List repositories and issues
+- Sort and filter issues and repositories
+- Easy to configure and run
 
-The bot allows you to easily pick up your first good issues from popular open-source projects, and also helps you to make your first contributions as an open-source developer.
+---
 
-### How to use
+## 💻 Installation
 
-1. To select your preferred language, enter the command /setmylang
+### Clone repository
+```bash
+git clone https://github.com/YOUR_USERNAME/goodfirstissue-bot.git
+cd goodfirstissue-bot
 
-![repos.png](src/main/resources/static/howtouse/setmylang.png)
+Java setup
+Make sure you have Java 17+ and Maven installed
+Set environment variables
 
-2. To get a list of repositories, enter the command /repos
+Create config.properties file:
 
-![repos.png](src/main/resources/static/howtouse/repos.png)
-
-3. To get a list of issues, enter the command /issues
-
-![repos.png](src/main/resources/static/howtouse/issues.png)
-
-4. You can change order and direction of sorting repositories and issues. To do this, enter the command /settings
-
-![repos.png](src/main/resources/static/howtouse/settings.png)
-
-### Development
-
-Telegram:
-* Create new telegram bot with [@BotFather](https://t.me/BotFather)
-* Set env TG_BOT_USERNAME, TG_BOT_TOKEN
-
-Webhooks:
-* Install [ngrok](https://ngrok.com/download) if you use Windows or [localtunnel](https://theboroer.github.io/localtunnel-www/) if you use Linux distributive
-* Get webhook with ngrok (or localtunnel)
-* Set webhook with: 
-```
+TG_BOT_USERNAME=your_bot_username
+TG_BOT_TOKEN=your_telegram_token
+GITHUB_TOKEN=your_github_token
+📦 Run Bot
+Using Maven
+mvn clean install
+mvn exec:java -Dexec.mainClass="com.example.BotMain"
+Using Docker
+docker build -t goodfirstissue-bot .
+docker run -d --env-file .env goodfirstissue-bot
+🧪 Tests
+mvn test
+🔧 Webhook setup (optional)
+Install ngrok
+ (Windows) or localtunnel
+ (Linux)
+Start tunnel:
+ngrok http 8080
+Set webhook:
 https://api.telegram.org/bot{my_bot_token}/setWebhook?url={url_to_send_updates_to}
-```
-
-Install RabbitMQ with Docker:
-```
+🐰 RabbitMQ setup (optional)
 docker pull rabbitmq:3.11.0-management
 docker volume create rabbitmq_data
 docker run -d --hostname rabbitmq --name rabbitmq -p 5672:5672 -p 15672:15672 -v rabbitmq_data:/var/lib/rabbitmq --restart=unless-stopped rabbitmq:3.11.0-management
-```
-
-GitHub:
-* Create new [GitHub token](https://github.com/settings/tokens)
-* Set env GITHUB_TOKEN
+📖 Contributing
+Fork repo
+Create new branch: git checkout -b improve-bot
+Make your changes
+Push branch and create Pull Request
+🖼 How to use
+/setmylang — select preferred language
+/repos — list repositories
+/issues — list issues
+/settings — change order and direction of sorting
